@@ -607,7 +607,7 @@ function drawQuiz(){
  <p class="muted">Question ${QZ.i+1} of ${n} · answered ${answered}</p><div class="bar" style="margin-bottom:12px"><i style="width:${100*answered/n}%"></i></div>
  <div class="card">${qBody(it,QZ.i,!QZ.timed)}</div>
  <div class="row"><button class="btn" ${QZ.i===0?"disabled":""} onclick="QZ.i--;drawQuiz()">← Prev</button><button class="btn" ${QZ.i===n-1?"disabled":""} onclick="QZ.i++;drawQuiz()">Next →</button>
- <button class="btn pri" onclick="finish()">Finish &amp; score</button><button class="btn" onclick="if(confirmQuit())QZ=null,go('mcq')">Quit</button></div>
+ <button class="btn pri" onclick="finish()">Finish &amp; score</button><button class="btn" onclick="if(confirmQuit())clearInterval(window._qt),QZ=null,go('mcq')">Quit</button></div>
  ${QZ.timed?`<div class="card" style="margin-top:12px"><div class="small muted">Jump to question</div><div class="row" style="gap:4px">${QZ.qs.map((x,k)=>`<button class="btn sm" style="min-width:34px;${QZ.ans[k]!==undefined?"background:var(--soft)":""}${k===QZ.i?";border-color:var(--accent)":""}" onclick="QZ.i=${k};drawQuiz()">${k+1}</button>`).join("")}</div></div>`:""}`;
  if(QZ.timed){const t=()=>{const left=EXAM.minutes*60-Math.floor((Date.now()-QZ.start)/1000);const el=$("#qt");if(left<=0){finish();return}if(el)el.textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}`};t();window._qt=setInterval(t,1000)}
 }
